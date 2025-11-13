@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venom Gym</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+  font-family:"Cairo", sans-serif;
+  background: url('FB_IMG_1762983717079.jpg') no-repeat center center/cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  position:relative;
+  text-align:center;
+}
+body::before{
+  content:"";
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.6);
+  z-index:0;
+}
+
+.content{
+  position:relative;
+  z-index:1;
+  width:90%;
+  max-width:600px;
+}
+h1{font-size:2rem; margin-bottom:10px;}
+p{margin-bottom:8px; line-height:1.4rem;}
+.welcome{margin-bottom:15px;}
+.welcome input{
+  padding:10px;
+  width:60%;
+  font-size:16px;
+  border-radius:8px;
+  border:none;
+  margin-bottom:10px;
+}
+.welcome button{
+  background:linear-gradient(90deg,#ff4500,#ff7b00);
+  color:white;
+  border:none;
+  padding:12px 25px;
+  border-radius:8px;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+.welcome button:hover{
+  background:linear-gradient(90deg,#e03e00,#ff5500);
+}
+.buttons{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-bottom:20px;
+}
+.buttons button{
+  background:linear-gradient(90deg,#2196f3,#42a5f5);
+  color:white;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+.buttons button:hover{
+  background:linear-gradient(90deg,#1976d2,#1e88e5);
+}
+#info{
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(0,0,0,0.85);
+  color:white;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+  display:none;
+  width:90%;
+  max-width:500px;
+  z-index:10;
+}
+img.coach{
+  width:200px; height:200px; border-radius:50%; object-fit:cover; margin-bottom:10px; border:3px solid white;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+.socials{
+  display:flex; gap:15px; justify-content:center; margin-top:10px;
+}
+.socials a{
+  color:white; font-size:2rem; text-decoration:none; transition:0.3s;
+}
+.socials a:hover{color:#ff4500;}
+small{display:block; margin-top:5px; color:#ccc;}
+input{padding:6px; margin-top:5px; width:100%; border-radius:5px; border:none;}
+button.gender{margin-right:5px; margin-bottom:5px;}
+.fade-in{
+  animation:fadeIn 0.5s ease forwards;
+}
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(10px);}
+  to {opacity:1; transform:translateY(0);}
+}
+button.closeBtn{
+  background:red; padding:8px 15px; border:none; border-radius:5px; color:white; margin-bottom:10px; cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="content">
+  <h1>أهلاً بك في Venom Gym 💪</h1>
+  <p>خليك أقوى وأفضل مع تماريننا المميزة.</p>
+
+  <div class="welcome">
+    <input type="text" id="nameInput" placeholder="اكتب اسمك هنا">
+    <button onclick="welcomeUser()">دخول</button>
+  </div>
+
+  <div class="buttons">
+    <button onclick="showInfo('bodybuilding')">ليه تلعب معانا Bodybuilding</button>
+    <button onclick="showInfo('powerlifting')">ليه تلعب Powerlifting معانا</button>
+    <button onclick="showInfo('coachAhmed')">تواصل معنا - كابتن أحمد</button>
+    <button onclick="showInfo('coachMohamed')">تواصل معنا - كابتن محمد</button>
+    <button onclick="showInfo('gymSocial')">تواصل مع الجيم</button>
+    <button onclick="showInfo('powerliftingForm')">لو عايز تلعب Powerlifting اضغط هنا</button>
+  </div>
+
+  <div id="info"></div>
+</div>
+
+<script>
+function welcomeUser(){
+  const name = document.getElementById('nameInput').value.trim();
+  const info = document.getElementById('info');
+  if(name){
+    info.style.display="block";
+    info.innerHTML = `<h2>أهلاً بيك يا ${name} في Venom Gym!</h2>
+                      <button class="closeBtn" onclick="closeInfo()">اغلاق</button>`;
+  } else alert("اكتب اسمك قبل الضغط على دخول");
+}
+
+function showInfo(type){
+  const info = document.getElementById('info');
+  info.style.display="block";
+  let content = "";
+
+  if(type==='bodybuilding'){
+    content=`
+      <h2>ليه تلعب معانا Bodybuilding</h2>
+      <p>بنعمل لكل عميل خطه مظبوطه ومدروسه تناسبه هو</p>
+      <p>علشان توصل معانا لهدفك بأسرع وقت</p>
+      <p>وديمان تحت متابعتنا طول الوقت</p>
+      <p>بنساعدك انك توصل لهدفك بطريقه صحيه وسليمه</p>
+      <p>وكمان ممكن تكون بطل من أبطالنا</p>
+      <p>بس انت خد الخطوه وتعالى Venom Gym 🫵♥</p>
+      <button class="closeBtn" onclick="closeInfo()">اغلاق</button>
+    `;
+  }
+
+  if(type==='powerlifting'){
+    content=`
+      <h2>ليه تلعب Powerlifting معانا</h2>
+      <p>فريق مكون من ابطال عالم بمختلف الفئات العمرية</p>
+      <p>شارك الفريق في عدة بطولات محلية ودولية</p>
+      <p>من أهم البطولات:</p>
+      <ul>
+        <li>كاس العالم 2024: 5 ذهبية، 4 فضية، 1 برونزية، رقم قياسي عالمي Deadlift</li>
+        <li>كاس العالم 2025: 2 ذهبية، 2 برونزية، 2 مركز رابع، رقم قياسي عالمي Deadlift</li>
+      </ul>
+      <p>الفريق مختلف الأعمار يبدأ من 12 سنة</p>
+      <p>مدرب الفريق: بطل العالم الكابتن محمد سامر</p>
+      <button class="closeBtn" onclick="closeInfo()">اغلاق</button>
+    `;
+  }
+
+  if(type==='coachAhmed'){
+    content=`
+      <h2>كابتن أحمد الخواجة</h2>
+      <img src="IMG-20251113-WA0000~2.jpg" class="coach">
+      <div class="socials">
+        <a href="https://www.instagram.com/coach.ahmed.mohamed?igsh=MXc0NHBlaWV4dXFtYQ==" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/share/1DGFksHyx2/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/201029704266" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <small>اضغط على الأيقونة للتواصل</small>
+      <button class="closeBtn" onclick="closeInfo()">اغلاق</button>
+    `;
+  }
+
+  if(type==='coachMohamed'){
+    content=`
+      <h2>كابتن محمد سامر</h2>
+      <img src="FB_IMG_1762987738949.jpg" class="coach">
+      <div class="socials">
+        <a href="https://www.instagram.com/mohamed_samer_77?igsh=MW03MzJuMWw0b3hkdw==" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/share/1BwY3RD21u/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/201010049880" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <small>اضغط على الأيقونة للتواصل</small>
+      <button class="closeBtn" onclick="closeInfo()">اغلاق</button>
+    `;
+  }
+
+  if(type==='gymSocial'){
+    content=`
+      <h2>Venom Gym</h2>
+      <div class="socials">
+        <a href="https://www.instagram.com/veno.mgym?igsh=MWt5aTZ3eTJtZ3Frbg==" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/share/17UDWrLLWe/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      </div>
+      <small>اضغط على الأيقونة للتواصل</small>
+      <button class="closeBtn" onclick="closeInfo()">اغلاق</button>
+    `;
+  }
+
+  if(type==='powerliftingForm'){
+    content=`
+      <h2>سجل بياناتك للـ Powerlifting</h2>
+      <button class="closeBtn" onclick="closeInfo()">اغلاق</button>
+      <p>اختر الجنس:</p>
+      <button class="gender" onclick="alert('ذكر')">ذكر</button>
+      <button class="gender" onclick="alert('أنثى')">أنثى</button>
+      <p>الطول: <input type="text" placeholder="سم"></p>
+      <p>الوزن: <input type="text" placeholder="كجم"></p>
+      <p>السن: <input type="text" placeholder="سنة"></p>
+      <p>كم ديدليفت: <input type="text" placeholder="اكتب القيمة أو اتركها فاضية"></p>
+      <p>كم سكوات: <input type="text" placeholder="اكتب القيمة أو اتركها فاضية"></p>
+      <p>كم بنش: <input type="text" placeholder="اكتب القيمة أو اتركها فاضية"></p>
+      <small>جاوب على الأسئلة وخدها سكرين وابعته لكابتن محمد سامر</small>
+    `;
+  }
+
+  info.innerHTML = content;
+}
+
+function closeInfo(){
+  const info = document.getElementById('info');
+  info.style.display="none";
+  info.innerHTML="";
+}
+</script>
+</body>
+</html>
